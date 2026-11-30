@@ -180,7 +180,7 @@ Route groups are protected by `role:admin`, `role:operator` and `role:customer` 
 
 | Document | File |
 |---|---|
-| 📄 **Final project report (UAS)** | [`Laporan_UAS_CargoTrace_Ulfia_Rahmi_250180023_3.docx`](Laporan_UAS_CargoTrace_Ulfia_Rahmi_250180023_3.docx) |
+| 📄 **Final project report (UAS)** | [`Laporan_UAS_CargoTrace_Ulfia_Rahmi_250180023.pdf`](https://github.com/ulfialuv/CargoTrace/raw/main/Laporan_UAS_CargoTrace_Ulfia_Rahmi_250180023.pdf) |
 | 🗄️ **Entity Relationship Diagram** | [`erd.png.png`](erd.png.png) — shown in [Database Design](#database-design) |
 | 🏗️ **System architecture diagram** | [`arsitektur.jpeg`](arsitektur.jpeg) — shown in [System Architecture](#system-architecture) |
 
@@ -733,7 +733,7 @@ CargoTrace/
 ├── Dockerfile                 production image
 ├── erd.png.png                ERD (same as in the report)
 ├── arsitektur.jpeg            architecture diagram (same as in the report)
-├── Laporan_UAS_CargoTrace_…   final project report (.docx)
+├── Laporan_UAS_CargoTrace_…   final project report (.pdf)
 └── docker-entrypoint.sh       startup: migrate, cache, optional seed
 ```
 
