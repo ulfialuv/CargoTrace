@@ -16,7 +16,13 @@
 ![Chart.js](https://img.shields.io/badge/Charts-Chart.js-FF6384?logo=chartdotjs&logoColor=white)
 ![Docker](https://img.shields.io/badge/Deploy-Docker-2496ED?logo=docker&logoColor=white)
 
-**[🌐 Live Application](https://cargotrace-4ljr.ethiodeploy.app/)** · **[📦 GitHub Repository](https://github.com/ulfialuv/CargoTrace)** · **[🗄️ ERD](#database-design)** · **[🏗️ Architecture](#system-architecture)** · **[📮 Postman Collection](docs/CargoTrace.postman_collection.json)**
+**[🌐 Live Application](https://cargotrace-4ljr.ethiodeploy.app/)** · **[📦 GitHub Repository](https://github.com/ulfialuv/CargoTrace)**
+
+<br>
+
+| 👥 3 roles | 🔄 5-step lifecycle | ⏱️ Delay detection | ⚠️ 6 exception types | 🗺️ Live map |
+|:-:|:-:|:-:|:-:|:-:|
+| Admin · Operator · Customer | `CREATED → DELIVERED` | ETA vs. promised date | `OPEN → RESOLVED` workflow | Leaflet + OpenStreetMap |
 
 <br>
 
@@ -47,6 +53,7 @@
 - [Key Features](#key-features)
 - [User Roles](#user-roles)
 - [Screenshots](#screenshots)
+- [Project Documents](#project-documents)
 - [Business Rules](#business-rules)
   - [Shipment Lifecycle](#shipment-lifecycle)
   - [ETA & Delay Rule](#eta--delay-rule)
@@ -169,6 +176,18 @@ Route groups are protected by `role:admin`, `role:operator` and `role:customer` 
 
 ---
 
+## Project Documents
+
+| Document | File |
+|---|---|
+| 📄 **Final project report (UAS)** | [`Laporan_UAS_CargoTrace_Ulfia_Rahmi_250180023_3.docx`](Laporan_UAS_CargoTrace_Ulfia_Rahmi_250180023_3.docx) |
+| 🗄️ **Entity Relationship Diagram** | [`erd.png.png`](erd.png.png) — shown in [Database Design](#database-design) |
+| 🏗️ **System architecture diagram** | [`arsitektur.jpeg`](arsitektur.jpeg) — shown in [System Architecture](#system-architecture) |
+
+> The ERD and the architecture diagram in this README are the same images used in the final report.
+
+---
+
 ## Business Rules
 
 ### Shipment Lifecycle
@@ -241,41 +260,11 @@ Run `php artisan config:clear` after changing these values.
 
 HTTP handling is separated from business logic: controllers stay thin and delegate rules and transactions to a **service layer**.
 
-```mermaid
-flowchart LR
-    subgraph Client
-        B["Browser<br/>Blade + Vanilla JS<br/>Leaflet · Chart.js"]
-        A["API client<br/>Postman / curl"]
-    end
-
-    subgraph Laravel["Laravel 13 application"]
-        R["Routes<br/>web.php · api.php"]
-        M["Middleware<br/>auth · auth:sanctum<br/>role · throttle"]
-        C["Controllers<br/>(HTTP only)"]
-        V["Form validation<br/>+ API Resources"]
-        S["Service layer<br/>ShipmentService · TrackingService<br/>EtaService · ExceptionService<br/>AuditLogService"]
-        O["Observers<br/>AuditObserver"]
-        E["Eloquent models"]
-        X["Integration services<br/>WeatherService · GeocodingService<br/>(Laravel HTTP Client)"]
-    end
-
-    DB[("MySQL 8")]
-    EXT["Open-Meteo · Nominatim<br/>News / Currency APIs"]
-    OSM["OpenStreetMap tiles"]
-
-    B -->|session + CSRF| R
-    A -->|Bearer token| R
-    R --> M --> C
-    C --> V
-    C --> S
-    S --> E
-    E --> DB
-    E -.model events.-> O
-    O --> S
-    S --> X
-    X -->|timeout + error handling| EXT
-    B -.tiles.-> OSM
-```
+<p align="center">
+  <img src="arsitektur.jpeg" alt="CargoTrace system architecture diagram" width="90%">
+  <br>
+  <sub><b>Figure 1.</b> CargoTrace system architecture — Laravel 13 · MySQL 8 · REST API (Sanctum)</sub>
+</p>
 
 | Layer | Responsibility |
 |---|---|
@@ -304,10 +293,10 @@ flowchart LR
 
 ### ERD
 
-> An editable **draw.io** version is available at [`docs/erd.drawio`](docs/erd.drawio).
-
 <p align="center">
-  <img src="docs/erd.png" alt="CargoTrace Entity Relationship Diagram" width="100%">
+  <a href="erd.png.png"><img src="erd.png.png" alt="CargoTrace Entity Relationship Diagram" width="100%"></a>
+  <br>
+  <sub><b>Figure 2.</b> CargoTrace ERD — click the image to open it in full size.</sub>
 </p>
 
 > Framework tables (`sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `password_reset_tokens`) are omitted from the diagram.
@@ -735,13 +724,16 @@ CargoTrace/
 ├── database/
 │   ├── migrations/            schema (users, shipments, tracking, exceptions, …)
 │   └── seeders/               DemoSeeder, AdminSeeder
-├── docs/                      Postman collection, DEPLOYMENT.md, ERD, screenshots
+├── docs/                      Postman collection, DEPLOYMENT.md, screenshots
 ├── resources/views/           Blade templates (admin, operator, customer, auth, layouts)
 ├── routes/
 │   ├── web.php                web UI (role-protected groups)
 │   └── api.php                REST API (Sanctum)
 ├── tests/                     Feature + Unit tests
 ├── Dockerfile                 production image
+├── erd.png.png                ERD (same as in the report)
+├── arsitektur.jpeg            architecture diagram (same as in the report)
+├── Laporan_UAS_CargoTrace_…   final project report (.docx)
 └── docker-entrypoint.sh       startup: migrate, cache, optional seed
 ```
 
